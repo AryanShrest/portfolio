@@ -25,7 +25,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# APK artifact: served locally for device testing, hosted separately for production
-/public/apk/*.apk
-!/public/apk/.gitkeep

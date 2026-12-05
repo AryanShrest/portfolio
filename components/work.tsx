@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ArrowUpRight, Download, Github, ImageIcon } from "lucide-react"
+import { ArrowUpRight, Github, ImageIcon } from "lucide-react"
 import { profile, work } from "@/lib/content"
 import { Section } from "@/components/section"
 
@@ -71,17 +71,6 @@ export function Work() {
                   >
                     <Github className="h-3.5 w-3.5" />
                     Repositories
-                  </a>
-                ) : null}
-                {project.download ? (
-                  <a
-                    href={project.download}
-                    rel="noreferrer"
-                    download="gharbato.apk"
-                    className="spec-label flex items-center gap-1.5 transition-colors hover:text-accent"
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    Android APK
                   </a>
                 ) : null}
               </div>

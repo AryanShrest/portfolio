@@ -1,12 +1,8 @@
-import Image from "next/image"
 import { ArrowDown } from "lucide-react"
-import { profile, work } from "@/lib/content"
+import { profile } from "@/lib/content"
 import { Reveal } from "@/components/reveal"
 
 export function Hero() {
-  const gharbato = work.find((project) => project.title === "GharBato")
-  const gharbatoApk = gharbato?.download
-
   return (
     <header className="border-b border-border-subtle py-12">
       <Reveal>
@@ -32,25 +28,6 @@ export function Hero() {
             See my work
             <ArrowDown className="h-4 w-4" />
           </a>
-
-          {gharbato ? (
-            <a
-              href={gharbatoApk ?? gharbato.repo}
-              target={gharbatoApk ? undefined : "_blank"}
-              rel="noreferrer"
-              download={gharbatoApk ? "gharbato.apk" : undefined}
-              className="inline-flex items-center gap-2.5 rounded-full border border-border-strong px-5 py-2.5 text-[15px] font-medium text-heading transition-colors hover:border-accent"
-            >
-              <Image
-                src="/work/gharbato-mark.png"
-                alt=""
-                width={64}
-                height={70}
-                className="h-4 w-auto"
-              />
-              Get GharBato
-            </a>
-          ) : null}
         </div>
       </Reveal>
     </header>

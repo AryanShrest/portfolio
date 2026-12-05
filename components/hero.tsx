@@ -1,12 +1,11 @@
 import Image from "next/image"
 import { ArrowDown } from "lucide-react"
 import { profile, work } from "@/lib/content"
-import { apkFor } from "@/lib/apk"
 import { Reveal } from "@/components/reveal"
 
 export function Hero() {
   const gharbato = work.find((project) => project.title === "GharBato")
-  const gharbatoApk = gharbato ? apkFor(gharbato) : undefined
+  const gharbatoApk = gharbato?.download
 
   return (
     <header className="border-b border-border-subtle py-12">

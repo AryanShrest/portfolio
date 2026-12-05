@@ -1,7 +1,6 @@
 import Image from "next/image"
 import { ArrowUpRight, Download, Github, ImageIcon } from "lucide-react"
 import { profile, work } from "@/lib/content"
-import { apkFor } from "@/lib/apk"
 import { Section } from "@/components/section"
 
 export function Work() {
@@ -74,9 +73,10 @@ export function Work() {
                     Repositories
                   </a>
                 ) : null}
-                {apkFor(project) ? (
+                {project.download ? (
                   <a
-                    href={apkFor(project)}
+                    href={project.download}
+                    rel="noreferrer"
                     download="gharbato.apk"
                     className="spec-label flex items-center gap-1.5 transition-colors hover:text-accent"
                   >

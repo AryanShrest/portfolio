@@ -84,6 +84,7 @@ export const work: Project[] = [
     repo: "https://github.com/ManjilDadaa/GharBato",
     image: "/work/gharbato-logo.png",
     imageAlt: "GharBato logo",
+    download: "https://github.com/AryanShrest/portfolio/releases/download/gharbato-v1.2.9/gharbato.apk",
     builtWith: [{ name: "Manjil Basnet", url: "https://manjilbasnet.com.np/" }],
   },
 ]

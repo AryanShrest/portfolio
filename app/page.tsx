@@ -1,48 +1,47 @@
-import { Navigation } from "@/components/navigation"
-import { HeroSection } from "@/components/hero-section"
-import { AboutSection } from "@/components/about-section"
-import { SkillsSection } from "@/components/skills-section"
-import { ProjectsSection } from "@/components/projects-section"
-import { ContactSection } from "@/components/contact-section"
+import { About } from "@/components/about"
+import { Contact } from "@/components/contact"
+import { Education } from "@/components/education"
+import { Experience } from "@/components/experience"
+import { Hero } from "@/components/hero"
+import { ScrollTop } from "@/components/scroll-top"
+import { SidebarNav } from "@/components/sidebar-nav"
+import { SiteFooter } from "@/components/site-footer"
+import { SiteHeader } from "@/components/site-header"
+import { Toolkit } from "@/components/toolkit"
+import { Work } from "@/components/work"
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border">
-        <div className="max-w-7xl mx-auto px-8 lg:px-16 py-4 flex items-center justify-between">
-          <div className="text-xl font-bold">
-            Portfolio<span className="text-primary">.</span>
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded focus:bg-surface focus:px-3 focus:py-2 focus:text-sm focus:text-accent"
+      >
+        Skip to content
+      </a>
+
+      <SiteHeader />
+
+      <div className="mx-auto flex min-h-screen w-full max-w-[34rem] bg-bg md:max-w-[72%]">
+        <SidebarNav />
+
+        <main id="main" className="min-w-0 flex-1 px-5 pt-20 pb-12 md:px-12 md:pt-12">
+          <Hero />
+
+          <div className="divide-y divide-border-subtle">
+            <About />
+            <Work />
+            <Experience />
+            <Education />
+            <Toolkit />
+            <Contact />
           </div>
-          <Navigation />
-        </div>
-      </header>
 
-      {/* Main Content */}
-      <main className="pt-16">
-        <section id="home">
-          <HeroSection />
-        </section>
-        <section id="about">
-          <AboutSection />
-        </section>
-        <section id="skills">
-          <SkillsSection />
-        </section>
-        <section id="portfolio">
-          <ProjectsSection />
-        </section>
-        <section id="contact">
-          <ContactSection />
-        </section>
-      </main>
+          <SiteFooter />
+        </main>
+      </div>
 
-      {/* Footer */}
-      <footer className="border-t border-border py-8 px-8 lg:px-16">
-        <div className="max-w-7xl mx-auto text-center text-muted-foreground">
-          <p>&copy; 2024 Aaryan Shrestha. All rights reserved.</p>
-        </div>
-      </footer>
-    </div>
+      <ScrollTop />
+    </>
   )
 }

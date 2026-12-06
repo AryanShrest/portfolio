@@ -1,30 +1,29 @@
-# Portfolio with profile
+# Aaryan Shrestha — Portfolio
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+Source of **[www.aaryanshrestha00.com.np](https://www.aaryanshrestha00.com.np)** — the portfolio of Aaryan Shrestha, a full stack developer in Kathmandu, Nepal.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/aryanshrestha0307-gmailcoms-projects/v0-portfolio-with-profile)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/projects/cKiRqno8HKY)
+Single-page site covering selected work (nepXpress, Task Management API, GharBato), experience, education, toolkit and contact.
 
-## Overview
+## Stack
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+- [Next.js](https://nextjs.org) 15 (App Router) with React 18 and TypeScript
+- Tailwind CSS 4, `next/font` for the Newsreader + IBM Plex Mono pairing
+- `next-themes` for the light/dark toggle, `lucide-react` for icons
+- All page content comes from one file: [`lib/content.ts`](lib/content.ts)
+- `@vercel/analytics` for traffic; no cookies, no third-party scripts
 
-## Deployment
+## SEO layer
 
-Your project is live at:
+[`app/layout.tsx`](app/layout.tsx) exports the metadata (canonical, Open Graph profile, Twitter card, `googlebot` directives) plus `Person` / `WebSite` / `ProfilePage` JSON-LD generated from `lib/content.ts`. [`app/sitemap.ts`](app/sitemap.ts) and [`app/robots.ts`](app/robots.ts) produce `/sitemap.xml` and `/robots.txt`. The favicon set (`favicon.ico` 16/32/48, `icon.png` 512, `apple-icon.png` 180) and `opengraph-image.png` are generated from `public/images/aaryan-profile.png` with [sharp](https://sharp.pixelplumbing.com). Preview builds are noindexed so only the production URL competes in search.
 
-**[https://vercel.com/aryanshrestha0307-gmailcoms-projects/v0-portfolio-with-profile](https://vercel.com/aryanshrestha0307-gmailcoms-projects/v0-portfolio-with-profile)**
+## Running it
 
-## Build your app
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+```
 
-Continue building your app on:
+## Deploying
 
-**[https://v0.app/chat/projects/cKiRqno8HKY](https://v0.app/chat/projects/cKiRqno8HKY)**
-
-## How It Works
-
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+`git push origin main` builds the project on Vercel (`v0-portfolio-with-profile`). DNS is at Cloudflare, where `www` is a CNAME to `cname.vercel-dns.com`.
